@@ -60,7 +60,7 @@ magpie plugin add magpie-hindsight-tools
 
 Docker 里是 `docker exec magpie magpie plugin add magpie-hindsight-tools`。不用重启：按路径安装时实测，一秒内就在处理请求。
 
-Discover 的搜索框只找登录类插件，搜不到它，按名字装就行。能访问 `raw.githubusercontent.com` 的网络下，它的卡片在 Discover →「Unofficial, on GitHub」区。
+Discover 的搜索框只找登录类插件，搜不到它，按名字装就行。界面里填名字的地方在 Settings → Plugins → Discover 页的最底下（「已有想装的？」）。能访问 `raw.githubusercontent.com` 的网络下，它的卡片在 Discover →「Unofficial, on GitHub」区。
 
 名字装不到的地方，同一个文件还有两条装法，2026-12-14 都试过：
 
@@ -127,12 +127,13 @@ Discover 的搜索框只找登录类插件，搜不到它，按名字装就行�
 | 同样的请求，调用方不是 hindsight | — | 不动，文本原样穿过 |
 
 - **Hindsight 侧**：线上容器里 `tools_via_schema.py` 的校验和与 v1.3.2 源码一致。把网关回的那三种 `tool_calls` 分别交给 `native_call_reply`，读出的都是正确的 `{"call": {"name", "arguments"}}`。
+- **对照 magpie 0.1.6157 的源码**：它和 0.1.5560 之间，没有改动碰过正文工具调用的还原、钩子的接口、日志的格式，以及插件图标、名称、简介的限制；两份 README 在它的插件页里渲染结果相同。变化的只有钩子的时限放宽了。
 
 **没有验证的部分：**
 
 - **真实上游拿到 `tools` 之后的表现。** WorkBuddy、WorkBuddy AI、Trae CN 的模型是改走原生工具调用，还是照旧回 JSON 文本，没有测过。这要花真实账号的额度，需要单独做。
 - **插件型 provider 上的还原。** 一次性网关用的是 magpie 内置的 OpenAI 兼容 provider。magpie 自己的测试 `TestPluginTextWrittenCall` 覆盖了插件型 provider，但我只读了那个测试，没有跑。
-- **从 npm 按名字安装。** 这条通道本身是通的：同一个镜像里两秒装好了一个社区中间件。写下这段时，这个包还没发到 npm。
+- **按名字从 npm 安装这个包。** 它从 2026-12-14 起在 npm 上。这条通道用一个社区中间件试过：同一个镜像里两秒装好；这个包自己按名字安装的过程，写下这段时还没有看过。
 - **线上的安装步骤。** 验证时中间件文件是只读挂载进一次性容器的另一个路径；`docker cp` 加 `magpie plugin add` 这一串没有在线上机器上实际走过。
 - **插件行上的图标。** 只对照 magpie 的源码和仿制的底板检查过，没在 magpie 里实际看过。
 - **对 reflect 耗时的影响**，以及装到线上网关之后的实际表现。
@@ -157,7 +158,7 @@ npm run icon
 
 - 只能用标准 JavaScript：没有 `fetch`、定时器和 Node API；
 - 只能 `import` 插件内的相邻文件，所以这个文件必须自包含；
-- 一个钩子最多 250 毫秒。
+- 钩子有时限，magpie 0.1.6157 里是 15 秒（0.1.5560 及之前是 250 毫秒）；超时的钩子会被打断，请求照原样走。
 
 `npm test` 还会按 magpie 的限制检查插件行上显示的内容：图标（`magpie.icon`：data URI 或 `https://` 地址，最大 1 MB）、名称（`magpie.name`：一行，最多 80 字节）、各语言的简介（`magpie.summary`：一行，最多 300 字节）。它也检查 `README.md` 和 `README.zh-CN.md` 的标题和代码块一致：中文界面下 magpie 给读者看后者，其余情况看前者。插件页上的 README 只有文字、链接、代码、表格和列表，不显示图片和 HTML。
 
