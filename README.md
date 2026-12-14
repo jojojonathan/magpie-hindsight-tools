@@ -48,19 +48,29 @@ DeepSeek 被要求“调用函数”时，偶尔会按自己的习惯把调用�
 
 ## 安装
 
-仓库是私有的，最省事的是把文件拷进 magpie 的数据目录再登记：
+仓库公开，并打上了 `magpie-plugin` 话题，magpie 的 Discover 页会把它列在「Unofficial, on GitHub」区，卡片上直接装。
+
+也可以从命令行装，和卡片等价：
+
+```sh
+magpie plugin add github:jojojonathan/magpie-hindsight-tools
+magpie plugin     # 应列出它：gateway middleware  onRequest
+```
+
+装在容器里的 magpie 加个前缀：`docker exec magpie magpie plugin add github:jojojonathan/magpie-hindsight-tools`。
+
+装完最多一秒生效，不用重启。
+
+- **更新**：`magpie plugin update` 会按仓库最新的 commit 重新装。
+- **开关**：`magpie plugin off github:jojojonathan/magpie-hindsight-tools`，`on` 恢复，`rm` 删除。
+- **选项**：`magpie plugin options github:jojojonathan/magpie-hindsight-tools '<json>'`，传 `off` 清除。
+
+**离线或连不上 GitHub 时**，把 `hindsight-tools.middleware.js` 拷进 magpie 的数据目录再登记，效果一样：
 
 ```sh
 docker cp hindsight-tools.middleware.js magpie:/config/hindsight-tools.middleware.js
 docker exec magpie magpie plugin add /config/hindsight-tools.middleware.js
-docker exec magpie magpie plugin     # 应列出它：gateway middleware  onRequest
 ```
-
-登记后最多一秒生效，不用重启。
-
-- **开关**：`docker exec magpie magpie plugin off /config/hindsight-tools.middleware.js`，`on` 恢复，`rm` 删除。
-- **更新**：再 `docker cp` 一次覆盖文件，magpie 一秒内重新加载。
-- **选项**：`docker exec magpie magpie plugin options /config/hindsight-tools.middleware.js '<json>'`，传 `off` 清除。
 
 ## 选项
 

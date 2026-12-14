@@ -2,33 +2,19 @@
   "name": "magpie-hindsight-tools",
   "version": "0.1.0",
   "description": "magpie gateway middleware: give Hindsight's tool turns the tools declaration it doesn't send, so that magpie makes a tool call a model wrote into its reply's text",
-  "private": true,
   "type": "module",
-  "files": [
-    "hindsight-tools.middleware.js",
-    "README.md"
-  ],
-  "keywords": [
-    "magpie",
-    "magpie-middleware",
-    "hindsight",
-    "deepseek",
-    "tool-calls"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/jojojonathan/magpie-hindsight-tools.git"
-  },
-  "scripts": {
-    "test": "node --test test/*.test.mjs"
-  },
+  "files": ["hindsight-tools.middleware.js", "README.md", "LICENSE"],
+  "keywords": ["magpie", "magpie-middleware", "hindsight", "deepseek", "tool-calls"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/jojojonathan/magpie-hindsight-tools.git" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
   "magpie": {
     "middleware": "./hindsight-tools.middleware.js",
-    "options": {
-      "agents": [
-        "hindsight"
-      ],
-      "debug": false
-    }
+    "name": "Hindsight Tools",
+    "summary": {
+      "en": "Gives Hindsight's reflect tool turns the tools declaration it doesn't send, so magpie turns a call the model wrote into its reply's text (DeepSeek's DSML) into a real tool call. Only agent \"hindsight\" is touched.",
+      "zh": "给 Hindsight 的 reflect 工具轮次补上它不发的 tools 声明，让 magpie 把模型写进正文的工具调用（DeepSeek 的 DSML）还原成真正的 tool_calls。只影响 agent \"hindsight\"。"
+    },
+    "options": { "agents": ["hindsight"], "debug": false }
   }
 }
