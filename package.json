@@ -1,0 +1,34 @@
+{
+  "name": "magpie-hindsight-tools",
+  "version": "0.1.0",
+  "description": "magpie gateway middleware: give Hindsight's tool turns the tools declaration it doesn't send, so that magpie makes a tool call a model wrote into its reply's text",
+  "private": true,
+  "type": "module",
+  "files": [
+    "hindsight-tools.middleware.js",
+    "README.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-middleware",
+    "hindsight",
+    "deepseek",
+    "tool-calls"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jojojonathan/magpie-hindsight-tools.git"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "magpie": {
+    "middleware": "./hindsight-tools.middleware.js",
+    "options": {
+      "agents": [
+        "hindsight"
+      ],
+      "debug": false
+    }
+  }
+}
