@@ -56,7 +56,9 @@ DeepSeek 被要求“调用函数”时，偶尔会按自己的习惯把调用�
 - magpie 所在机器要能访问 `github.com` 的 git 端点。有的网络只通 `api.github.com` 和 `codeload`，git 克隆仍然超时。
 - Discover 的 GitHub 卡片还要能读 `raw.githubusercontent.com` 上的 `package.json`，读不到时卡片不显示。
 
-上面任何一条不满足，就用下面的拷贝方式，效果一样：
+打成 `.tgz` 再 `magpie plugin add <tgz>` 也不行：middleware-only 的包（没有 `main`、没有 `exports`）会被当成 OpenCode 插件加载，报 `exports no OpenCode plugin function`（2026-12-14 实测）。按名字安装只有两条路走得通：包在 npm 上，或者包属于 `@magpie-community/` scope 并进了社区仓库的 `dist` 分支。
+
+以上都不满足时，就用下面的拷贝方式，效果一样：
 
 ```sh
 docker cp hindsight-tools.middleware.js magpie:/config/hindsight-tools.middleware.js
