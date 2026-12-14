@@ -48,29 +48,29 @@ DeepSeek 被要求“调用函数”时，偶尔会按自己的习惯把调用�
 
 ## 安装
 
-仓库公开，并打上了 `magpie-plugin` 话题，magpie 的 Discover 页会把它列在「Unofficial, on GitHub」区，卡片上直接装。
+仓库公开，并打上了 `magpie-plugin` 话题。magpie 的 Discover 页会把这类仓库列在「Unofficial, on GitHub」区，卡片上直接装；`magpie plugin add github:jojojonathan/magpie-hindsight-tools` 和卡片等价。
 
-也可以从命令行装，和卡片等价：
+**先确认你的 magpie 能不能装 GitHub 源**（2026-12-14 实测的两处限制）：
 
-```sh
-magpie plugin add github:jojojonathan/magpie-hindsight-tools
-magpie plugin     # 应列出它：gateway middleware  onRequest
-```
+- magpie 的镜像里必须带 `git`。不带时 bun 会报 `error: "git" is not installed`，安装直接失败。官方镜像（0.1.5560）就没有。
+- magpie 所在机器要能访问 `github.com` 的 git 端点。有的网络只通 `api.github.com` 和 `codeload`，git 克隆仍然超时。
+- Discover 的 GitHub 卡片还要能读 `raw.githubusercontent.com` 上的 `package.json`，读不到时卡片不显示。
 
-装在容器里的 magpie 加个前缀：`docker exec magpie magpie plugin add github:jojojonathan/magpie-hindsight-tools`。
-
-装完最多一秒生效，不用重启。
-
-- **更新**：`magpie plugin update` 会按仓库最新的 commit 重新装。
-- **开关**：`magpie plugin off github:jojojonathan/magpie-hindsight-tools`，`on` 恢复，`rm` 删除。
-- **选项**：`magpie plugin options github:jojojonathan/magpie-hindsight-tools '<json>'`，传 `off` 清除。
-
-**离线或连不上 GitHub 时**，把 `hindsight-tools.middleware.js` 拷进 magpie 的数据目录再登记，效果一样：
+上面任何一条不满足，就用下面的拷贝方式，效果一样：
 
 ```sh
 docker cp hindsight-tools.middleware.js magpie:/config/hindsight-tools.middleware.js
 docker exec magpie magpie plugin add /config/hindsight-tools.middleware.js
+docker exec magpie magpie plugin     # 应列出它：gateway middleware  onRequest
 ```
+
+用 GitHub 源安装时，装完最多一秒生效，不用重启。
+
+- **更新**：`magpie plugin update` 会按仓库最新的 commit 重新装（GitHub 源）。
+- **开关**：`magpie plugin off <spec>`，`on` 恢复，`rm` 删除。
+- **选项**：`magpie plugin options <spec> '<json>'`，传 `off` 清除。
+
+`<spec>` 就是安装时用的那个：`github:jojojonathan/magpie-hindsight-tools`，或拷贝方式里的文件路径。
 
 ## 选项
 
